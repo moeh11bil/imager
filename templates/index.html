@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Remover — Hapus & Ganti Background Gratis</title>
+  <meta name="description" content="Hapus background gambar secara otomatis dengan AI. Gratis, tanpa registrasi, dan diproses secara lokal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <span class="logo">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        Background<span class="grad" style="background:linear-gradient(92deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">Remover</span>
+      </span>
+      <nav>
+        <a href="#how">Cara Kerja</a>
+        <a class="nav-pill" href="#stage-upload">Gratis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- STAGE 1: Upload -->
+    <section id="stage-upload" class="stage">
+      <div class="hero">
+        <span class="hero-badge">
+          <span class="dot"></span>
+          100% Gratis · Tanpa Registrasi · Tanpa Watermark
+        </span>
+        <h1>Hapus background gambar <br><span class="grad">otomatis dalam hitungan detik</span></h1>
+        <p class="tagline">
+          Unggah foto dan biarkan AI memisahkan subjek dari background.
+          Hasil langsung bisa diedit atau diunduh sebagai PNG transparan.
+        </p>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Unggah gambar">
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="dz-empty">
+            <div class="dz-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="dz-title">Tarik & letakkan gambar di sini</p>
+            <p class="dz-hint">atau klik untuk memilih file · JPG, PNG, WEBP · maks 10 MB</p>
+          </div>
+          <div id="dz-loading" class="dz-loading hidden">
+            <div class="spinner"></div>
+            <p style="margin-top:10px;font-size:.9rem;color:var(--muted)" class="dz-hint">Mengunggah...</p>
+          </div>
+          <div id="dz-preview" class="dz-preview hidden">
+            <img id="dz-preview-img" alt="Preview gambar">
+            <div id="dz-progress" class="dz-progress hidden">
+              <div class="spinner"></div>
+              <p id="dz-progress-text">Menghapus background...</p>
+            </div>
+          </div>
+          <div id="dz-error" class="dz-error hidden"></div>
+        </div>
+
+        <div class="trust-row">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Diproses secara lokal</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tanpa watermark</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>File dibersihkan otomatis</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Editor -->
+    <section id="stage-editor" class="stage hidden">
+      <div class="editor-grid">
+
+        <div class="panel preview-panel">
+          <div class="panel-header">
+            <h2>Sebelum / Sesudah</h2>
+            <div class="panel-tools">
+              <span class="badge" id="img-meta"></span>
+            </div>
+          </div>
+
+          <div id="compare" class="compare">
+            <img id="img-before" class="compare-img" alt="Gambar asli">
+            <div id="compare-front" class="compare-front">
+              <img id="img-after" class="compare-img" alt="Hasil edit">
+            </div>
+            <div id="compare-handle" class="compare-handle"><span>◄ ►</span></div>
+            <div id="compare-processing" class="compare-processing hidden">
+              <div class="spinner"></div>
+              <p id="processing-text">Memproses...</p>
+            </div>
+          </div>
+          <div class="compare-label"><span>← Hasil</span><span>Asli →</span></div>
+        </div>
+
+        <div class="panel controls-panel">
+          <h2 style="letter-spacing:-.01em">Edit Background</h2>
+
+          <div class="mode-tabs">
+            <button class="mode-btn active" data-mode="transparent">Transparan</button>
+            <button class="mode-btn" data-mode="color">Warna</button>
+            <button class="mode-btn" data-mode="image">Gambar</button>
+          </div>
+
+          <div id="mode-transparent" class="mode-body">
+            <p class="mode-desc">Background dibiarkan transparan — cocok untuk logo, stiker & pas foto.</p>
+            <div class="transparent-checker"></div>
+          </div>
+
+          <div id="mode-color" class="mode-body hidden">
+            <p class="mode-desc">Pilih warna solid lalu klik Terapkan.</p>
+            <div id="swatches" class="swatches">
+              {% for c in bg_colors %}
+              <button class="swatch" data-color="{{ c }}" style="background:{{ c }}" title="{{ c }}"></button>
+              {% endfor %}
+            </div>
+            <div class="custom-color">
+              <label for="color-picker">Warna custom</label>
+              <input type="color" id="color-picker" value="#6d5ef2">
+            </div>
+          </div>
+
+          <div id="mode-image" class="mode-body hidden">
+            <p class="mode-desc">Unggah gambar sebagai background.</p>
+            <label for="bg-file-input" class="bg-file-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Pilih Gambar Background
+            </label>
+            <input type="file" id="bg-file-input" accept="image/jpeg,image/png,image/webp" hidden>
+            <div id="bg-preview" class="bg-preview hidden">
+              <img id="bg-preview-img" alt="Preview background">
+            </div>
+          </div>
+
+          <button id="btn-apply" class="btn-primary" disabled>Terapkan Background</button>
+
+          <div class="actions">
+            <button id="btn-download" class="btn-secondary" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh PNG
+            </button>
+            <button id="btn-new" class="btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Gambar Baru
+            </button>
+          </div>
+
+          <div id="editor-error" class="editor-error hidden"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <h2>Bagaimana cara kerjanya? <span class="grad">Simpel.</span></h2>
+      <div class="how-grid">
+        <div class="how-card"><div class="how-num">1</div><h3>Unggah</h3><p>Pilih foto dari perangkatmu dengan sekali klik.</p></div>
+        <div class="how-card"><div class="how-num">2</div><h3>AI menghapus</h3><p>Kecerdasan buatan mendeteksi subjek otomatis.</p></div>
+        <div class="how-card"><div class="how-num">3</div><h3>Edit & unduh</h3><p>Ganti background lalu unduh hasilnya.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Dibuat dengan <span class="muted-strong">Flask + rembg</span> · Self-hosted · © 2026 Background Remover</p>
+    </div>
+  </footer>
+
+  <script>
+    window.BG_COLORS = {{ bg_colors | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
